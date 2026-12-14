@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.7.0 (2026-12-12)
+
+ADR 0005 applies to web apps only. No gate changes; the exemption is configured per project.
+
+- ADR 0005 Amendment 2, "applies to": browser bundles delivered into someone else's page (shadow DOM, inline style, a size
+  budget), static sites and local tools (a command line tool, a daemon) are outside the ADR and its page and component
+  line caps. A project lists the exempt packages by path in its stack ADR (ADR 0007), so `fitness.webLayers` and
+  `fitness.maxLines` cover the app packages only.
+- Upgrading: bump the pin; a project with such packages adds the paths to its stack ADR and to the gate configuration.
+
 ## v2.6.0 (2026-11-25)
 
 Shared protocols are implemented once (ADR 0009 rule 7). No gate changes; the new rule is checked in review.

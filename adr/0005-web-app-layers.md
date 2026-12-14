@@ -1,6 +1,6 @@
 # ADR 0005: Web apps split each feature into pages, components, state, api and model
 
-Status: accepted (2026-11-08), amended 2026-11-08 (Amendment 1: no library names; see ADR 0007)
+Status: accepted (2026-11-08), amended 2026-11-08 (Amendment 1: no library names; see ADR 0007), amended 2026-12-12 (Amendment 2: applies to)
 
 ## Context
 
@@ -46,6 +46,21 @@ A page file stays under 150 lines; a component file under 250.
 
 The first version named Redux Toolkit, RTK Query and the listener middleware. Library choices now belong to each app and
 are recorded in its stack ADR (ADR 0007); this ADR keeps the layers and the concerns.
+
+## Amendment 2 (2026-12-12): applies to
+
+This ADR is for web apps with routes, pages and server state: a front end the team ships as an application. It does not
+apply to code that is not an app of that kind, and the page and component line caps do not apply to it either:
+
+- **Browser bundles delivered into someone else's page** (a widget in a shadow DOM, with inline style and a size budget in
+  kilobytes): the bundle's size budget and the host page's isolation come first; it keeps the other rules of the shared
+  set (tests, failure paths, no weakened gates).
+- **Static sites** (a landing page, documentation pages): there is no server state and no router to separate from the
+  pages, so the layers have nothing to hold apart.
+- **Local tools** (a command line tool, a daemon): there are no pages or components.
+
+A project records which of its packages fall under this exemption in its stack ADR (ADR 0007), by path, so that
+`fitness.webLayers` and `fitness.maxLines` are configured for the app packages only.
 
 ## Enforcement
 
